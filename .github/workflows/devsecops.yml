@@ -42,6 +42,7 @@ jobs:
             -Dsonar.projectKey=RChathuranga959_student-management-system \
             -Dsonar.organization=rchathuranga959 \
             -Dsonar.host.url=https://sonarcloud.io \
+            -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml \
             -Dsonar.qualitygate.wait=true
 
       - name: Build Docker image

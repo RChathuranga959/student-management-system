@@ -59,4 +59,70 @@ class StudentControllerTest {
 
         verify(repository).deleteById(1L);
     }
+
+    @Test
+    void testGetStudentSuccess() {
+        Student student = new Student(
+                "Test Student",
+                "student@example.com",
+                "Cloud Computing");
+
+        when(repository.findById(1L))
+                .thenReturn(Optional.of(student));
+
+        assertEquals(HttpStatus.OK,
+                controller.getStudent(1L).getStatusCode());
+    }
+
+    @Test
+    void testUpdateStudentSuccess() {
+        Student student = new Student(
+                "Old Name",
+                "old@example.com",
+                "Old Course");
+
+        StudentRequest request = new StudentRequest(
+                "Updated Name",
+                "new@example.com",
+                "DevSecOps");
+
+        when(repository.findById(1L))
+                .thenReturn(Optional.of(student));
+
+        when(repository.save(student))
+                .thenReturn(student);
+
+        assertEquals(HttpStatus.OK,
+                controller.updateStudent(1L, request)
+                        .getStatusCode());
+
+        assertEquals("Updated Name", student.getName());
+        assertEquals("new@example.com", student.getEmail());
+        assertEquals("DevSecOps", student.getCourse());
+    }
+
+    @Test
+    void testUpdateStudentNotFound() {
+        when(repository.findById(1L))
+                .thenReturn(Optional.empty());
+
+        StudentRequest request = new StudentRequest(
+                "Test Student",
+                "student@example.com",
+                "DevSecOps");
+
+        assertEquals(HttpStatus.NOT_FOUND,
+                controller.updateStudent(1L, request)
+                        .getStatusCode());
+    }
+
+    @Test
+    void testDeleteStudentNotFound() {
+        when(repository.existsById(1L))
+                .thenReturn(false);
+
+        assertEquals(HttpStatus.NOT_FOUND,
+                controller.deleteStudent(1L)
+                        .getStatusCode());
+    }
 }
