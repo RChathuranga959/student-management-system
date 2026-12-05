@@ -38,7 +38,7 @@ jobs:
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         run: |
-          mvn -B sonar:sonar \
+          mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
             -Dsonar.projectKey=RChathuranga959_student-management-system \
             -Dsonar.organization=rchathuranga959 \
             -Dsonar.host.url=https://sonarcloud.io \
