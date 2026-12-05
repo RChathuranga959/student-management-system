@@ -28,8 +28,8 @@ public class StudentController {
     }
 
     @PostMapping
-    public ResponseEntity<Student> addStudent(@RequestBody Student student) {
-        student.setId(null);
+    public ResponseEntity<Student> addStudent(@RequestBody StudentRequest request) {
+        Student student = new Student(request.name(), request.email(), request.course());
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(repository.save(student));
     }
@@ -37,12 +37,12 @@ public class StudentController {
     @PutMapping("/{id}")
     public ResponseEntity<Student> updateStudent(
             @PathVariable Long id,
-            @RequestBody Student details) {
+            @RequestBody StudentRequest details) {
 
         return repository.findById(id).map(student -> {
-            student.setName(details.getName());
-            student.setEmail(details.getEmail());
-            student.setCourse(details.getCourse());
+            student.setName(details.name());
+            student.setEmail(details.email());
+            student.setCourse(details.course());
             return ResponseEntity.ok(repository.save(student));
         }).orElseGet(() -> ResponseEntity.notFound().build());
     }

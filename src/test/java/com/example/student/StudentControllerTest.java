@@ -36,10 +36,10 @@ class StudentControllerTest {
                 "student@example.com",
                 "Cloud Computing");
 
-        when(repository.save(student)).thenReturn(student);
+        when(repository.save(org.mockito.ArgumentMatchers.any(Student.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
         assertEquals(HttpStatus.CREATED,
-                controller.addStudent(student).getStatusCode());
+                controller.addStudent(new StudentRequest(student.getName(), student.getEmail(), student.getCourse())).getStatusCode());
     }
 
     @Test
